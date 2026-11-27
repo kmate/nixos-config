@@ -101,6 +101,7 @@
         psmisc
         volantes-cursors
         wdisplays
+        zenity
       ];
 
     sessionVariables = {

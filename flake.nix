@@ -44,6 +44,8 @@
     # - If bun >= 1.3.10: update to "github:anomalyco/opencode" or latest tag
     # - If bun = 1.3.9: can use v1.2.13 or v1.2.14
     opencode.url = "github:anomalyco/opencode/v1.2.14";
+
+    artcraft.url = "github:ipeglin/artcraft-nix";
   };
 
   outputs = {

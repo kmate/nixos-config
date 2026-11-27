@@ -1,4 +1,17 @@
-{pkgs, ...}: {
+{
+  pkgs,
+  inputs,
+  ...
+}: {
+  imports = [
+    inputs.artcraft.nixosModules.default
+  ];
+
+  programs.artcraft = {
+    enable = true;
+    apps = ["photocraft"];
+  };
+
   # Override xdg-desktop-portal-hyprland with git master (post-v1.3.11)
   # Includes PR #379: DMA-BUF to SHM fallback + force_shm config option
   # Fixes: gnome-network-displays frozen frame due to buffer type mismatch
@@ -72,7 +85,7 @@
     config = {
       common.default = ["gtk"];
       hyprland = {
-        default = ["hyprland" "gtk"];
+        default = ["gtk"];
         "org.freedesktop.impl.portal.ScreenCast" = "hyprland";
         "org.freedesktop.impl.portal.Screenshot" = "hyprland";
         "org.freedesktop.impl.portal.GlobalShortcuts" = "hyprland";
