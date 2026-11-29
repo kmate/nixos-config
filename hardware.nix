@@ -25,6 +25,8 @@
       # Enable reverse-path filtering to prevent IP spoofing
       "net.ipv4.conf.all.rp_filter" = 1;
       "net.ipv4.conf.default.rp_filter" = 1;
+      # Restrict core dumps to prevent sensitive memory leakage
+      "fs.suid_dumpable" = 0;
     };
     initrd = {
       availableKernelModules = ["nvme" "xhci_pci" "thunderbolt" "usb_storage" "sd_mod"];
@@ -133,6 +135,11 @@
   };
 
   security.rtkit.enable = true;
+  security.audit.enable = true;
+  security.audit.rules = [
+    "-a task,never"
+  ];
+  security.apparmor.enable = true;
 
   services = {
     blueman = {
