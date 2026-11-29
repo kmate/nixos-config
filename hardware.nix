@@ -136,9 +136,6 @@
 
   security.rtkit.enable = true;
   security.audit.enable = true;
-  security.audit.rules = [
-    "-a task,never"
-  ];
   security.apparmor.enable = true;
 
   services = {
