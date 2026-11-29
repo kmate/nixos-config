@@ -1,4 +1,6 @@
 {inputs, ...}: {
+  home.file.".config/opencode/plugins/gemini-retry.ts".source = ./opencode-plugins/gemini-retry.ts;
+
   programs.opencode = {
     enable = true;
     package = inputs.opencode.packages.x86_64-linux.default.override {
