@@ -108,7 +108,7 @@
     "/boot" = {
       device = "/dev/disk/by-uuid/3943-5FD7";
       fsType = "vfat";
-      # options = ["umask=077"]; # TODO this might be needed to make boot more secure
+      options = ["fmask=0077" "dmask=0077"];
     };
   };
 
