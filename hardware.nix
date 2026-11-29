@@ -46,7 +46,7 @@
       serviceConfig.Type = "oneshot";
       path = [pkgs.btrfs-progs pkgs.coreutils pkgs.util-linux pkgs.findutils];
       script = ''
-        mkdir /btrfs_tmp
+        mkdir -p /btrfs_tmp
         mount /dev/mapper/lvm-root /btrfs_tmp
         if [[ -e /btrfs_tmp/root ]]; then
             mkdir -p /btrfs_tmp/old_roots
@@ -55,16 +55,19 @@
         fi
 
         delete_subvolume_recursively() {
+            local subvol="$1"
             IFS=$'\n'
-            for i in $(btrfs subvolume list -o "$1" | cut -f 9- -d ' '); do
+            for i in $(btrfs subvolume list -o "$subvol" | cut -f 9- -d ' '); do
                 delete_subvolume_recursively "/btrfs_tmp/$i"
             done
-            btrfs subvolume delete "$1"
+            btrfs subvolume delete "$subvol"
         }
 
-        for i in $(find /btrfs_tmp/old_roots/ -maxdepth 1 -mtime +7); do
-            delete_subvolume_recursively "$i"
-        done
+        if [[ -d /btrfs_tmp/old_roots ]]; then
+            for i in $(find /btrfs_tmp/old_roots/ -mindepth 1 -maxdepth 1 -mtime +7); do
+                delete_subvolume_recursively "$i"
+            done
+        fi
 
         btrfs subvolume create /btrfs_tmp/root
         umount /btrfs_tmp
