@@ -6,7 +6,7 @@
         patches =
           (old.patches or [])
           ++ [
-            ./libfprint-cleanup-existing.patch
+            ./patches/libfprint-cleanup-existing.patch
           ];
       });
     })
