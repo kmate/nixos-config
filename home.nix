@@ -24,14 +24,17 @@
               --add-flags "--ozone-platform=wayland --enable-features=UseOzonePlatform,WebRTCPipeWireCapturer"
           '';
       });
-      # VLC starts on XWayland if DISPLAY is set (which we need to have for legacy apps)
+      # VLC wrapped to ensure it uses X11/XWayland cleanly or runs properly
       vlc = pkgs.symlinkJoin {
         name = "vlc";
         paths = [pkgs.vlc];
         buildInputs = [pkgs.makeWrapper];
         postBuild = ''
           wrapProgram $out/bin/vlc \
-            --unset DISPLAY
+            --unset WAYLAND_DISPLAY \
+            --set QT_QPA_PLATFORM xcb \
+            --set QT_AUTO_SCREEN_SCALE_FACTOR 0 \
+            --set QT_SCALE_FACTOR 2
           mv $out/share/applications/vlc.desktop{,.orig}
           substitute $out/share/applications/vlc.desktop{.orig,} \
             --replace-fail Exec=${pkgs.vlc}/bin/vlc Exec=$out/bin/vlc
