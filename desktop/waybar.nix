@@ -17,6 +17,7 @@
         "hyprland/workspaces"
       ];
       modules-right = [
+        "custom/lock"
         "idle_inhibitor"
         "power-profiles-daemon"
         "pulseaudio"
@@ -39,6 +40,11 @@
         persistent-workspaces = {
           "*" = 4;
         };
+      };
+      "custom/lock" = {
+        format = "";
+        tooltip = false;
+        on-click = "loginctl lock-session";
       };
       idle_inhibitor = {
         format = "{icon}";
@@ -217,6 +223,7 @@
       #idle_inhibitor,
       #scratchpad,
       #power-profiles-daemon,
+      #custom-lock,
       #mpd {
           padding: 0 10px;
           color: #ffffff;

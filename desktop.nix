@@ -52,9 +52,6 @@
       });
     })
   ];
-  security.pam.services.hyprlock = {
-    fprintAuth = true;
-  };
 
   services = {
     greetd = {
