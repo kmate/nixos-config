@@ -65,6 +65,8 @@
             wifi = {
               mode = "infrastructure";
               ssid = "\$WIFI1_SSID";
+              bssid = "\$WIFI1_BSSID";
+              hidden = true;
             };
             wifi-security = {
               auth-alg = "open";
