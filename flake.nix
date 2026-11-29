@@ -4,6 +4,8 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
 
+    nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
+
     nixos-hardware.url = "github:NixOS/nixos-hardware/master";
 
     lanzaboote = {
@@ -53,6 +55,10 @@
   } @ inputs: let
     system = "x86_64-linux";
     pkgs = nixpkgs.legacyPackages.${system};
+    pkgsUnstable = import inputs.nixpkgs-unstable {
+      inherit system;
+      config.allowUnfree = true;
+    };
   in {
     nixosConfigurations = {
       x = nixpkgs.lib.nixosSystem {
@@ -62,6 +68,9 @@
         };
 
         modules = [
+          {
+            _module.args.pkgsUnstable = pkgsUnstable;
+          }
           ./nix.nix
           ./hardware.nix
           #./boot.nix - enable if needed to disable secure boot, e.g. on reinstall
@@ -87,8 +96,7 @@
               useUserPackages = true;
               users.km = import ./home.nix;
               extraSpecialArgs = {
-                inherit inputs;
-                inherit system;
+                inherit inputs system pkgsUnstable;
               };
             };
           }

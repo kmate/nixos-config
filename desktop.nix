@@ -1,6 +1,7 @@
 {
   pkgs,
   inputs,
+  pkgsUnstable,
   ...
 }: {
   imports = [
@@ -35,6 +36,9 @@
             ./patches/xdph-increase-shm-buffers.patch
           ];
       });
+    })
+    (_final: _prev: {
+      inherit (pkgsUnstable) waybar;
     })
     (_final: prev: {
       # Increase Miracast bitrate from 4 Mbps to 20 Mbps and reduce pipeline
