@@ -40,14 +40,15 @@
     initrd.systemd.services.rollback = {
       description = "Rollback BTRFS root subvolume to a pristine state";
       wantedBy = ["initrd.target"];
-      after = ["dev-mapper-lvm\\x2droot.device"];
+      after = ["dev-mapper-lvm\\x2droot.device" "local-fs-pre.target"];
+      requires = ["dev-mapper-lvm\\x2droot.device"];
       before = ["sysroot.mount"];
       unitConfig.DefaultDependencies = "no";
       serviceConfig.Type = "oneshot";
       path = [pkgs.btrfs-progs pkgs.coreutils pkgs.util-linux pkgs.findutils];
       script = ''
         mkdir -p /btrfs_tmp
-        mount -t btrfs -o subvol=/ /dev/mapper/root /btrfs_tmp
+        mount -t btrfs /dev/mapper/lvm-root /btrfs_tmp
         if [[ -e /btrfs_tmp/root ]]; then
             mkdir -p /btrfs_tmp/old_roots
             timestamp=$(date --date="@$(stat -c %Y /btrfs_tmp/root)" "+%Y-%m-%-d_%H:%M:%S")
