@@ -18,7 +18,7 @@ in {
         hl.exec_cmd("hyprctl setcursor volantes_cursors 32")
         hl.exec_cmd("hyprpaper")
         hl.exec_cmd("ghostty")
-        hl.exec_cmd("google-chrome-stable --ozone-platform=wayland")
+        hl.exec_cmd("google-chrome-stable --ozone-platform=wayland --restore-last-session")
         hl.exec_cmd("code")
         hl.exec_cmd("slack")
       end)
