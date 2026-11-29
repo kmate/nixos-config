@@ -62,6 +62,7 @@
         nemo
         ngrok
         nodejs
+        openscad
         orca-slicer
         p7zip
         podman-tui
