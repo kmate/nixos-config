@@ -77,7 +77,7 @@
     kernelPackages = pkgs.linuxPackages_latest;
     extraModulePackages = [];
     extraModprobeConfig = ''
-      options cfg80211 ieee80211_regdom="HU"
+      options cfg80211 cfg80211_disable_11d=Y
     '';
     resumeDevice = "/dev/disk/by-uuid/14b2d361-9a84-4eff-8ffe-c8f33a40e769";
   };
