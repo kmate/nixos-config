@@ -47,7 +47,7 @@
       path = [pkgs.btrfs-progs pkgs.coreutils pkgs.util-linux pkgs.findutils];
       script = ''
         mkdir -p /btrfs_tmp
-        mount /dev/mapper/lvm-root /btrfs_tmp
+        mount -t btrfs -o subvol=/ /dev/mapper/root /btrfs_tmp
         if [[ -e /btrfs_tmp/root ]]; then
             mkdir -p /btrfs_tmp/old_roots
             timestamp=$(date --date="@$(stat -c %Y /btrfs_tmp/root)" "+%Y-%m-%-d_%H:%M:%S")
