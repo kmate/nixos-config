@@ -31,6 +31,7 @@
 
     firewall = {
       enable = true;
+      logRefusedConnections = true;
       allowedTCPPorts = [
         7236 # Miracast RTSP (gnome-network-displays)
         8266 # allows OTA uploads for ESP
