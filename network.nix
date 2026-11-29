@@ -8,6 +8,12 @@
     nssmdns4 = true;
   };
 
+  services.resolved = {
+    enable = true;
+    dnssec = "true";
+    fallbackDns = ["1.1.1.1" "8.8.8.8"];
+  };
+
   # NM connection files must be owner-readable only (600); directory 700.
   # Files in /persist are bind-mounted to /etc/NetworkManager/system-connections.
   system.activationScripts.fix-nm-permissions = ''
